@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutinas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+
+        <div class="card shadow p-4">
+
+            <h1 class="mb-4 text-center">
+                Rutinas de Gimnasio
+            </h1>
+
+            <a href="/create" class="btn btn-primary mb-3">
+                Nueva Rutina
+            </a>
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Ejercicio</th>
+                        <th>Series</th>
+                        <th>Repeticiones</th>
+                        <th>Nivel</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        fetch('/workouts')
+            .then(res => res.json())
+            .then(data => {
+
+                const tabla = document.getElementById('tabla');
+
+                data.forEach(w => {
+
+                    tabla.innerHTML += `
+                    
+                    <tr>
+                        <td>${w.nombre}</td>
+                        <td>${w.ejercicio}</td>
+                        <td>${w.series}</td>
+                        <td>${w.repeticiones}</td>
+                        <td>${w.nivel}</td>
+
+                        <td>
+                            <a href="/edit/${w.id}"
+                               class="btn btn-warning btn-sm">
+                               Editar
+                            </a>
+
+                            <button
+                                onclick="eliminar(${w.id})"
+                                class="btn btn-danger btn-sm">
+                                Eliminar
+                            </button>
+                        </td>
+                    </tr>
+
+                    `;
+                });
+
+            });
+
+        function eliminar(id) {
+
+            fetch('/workouts/' + id, {
+                method: 'DELETE'
+            })
+            .then(() => {
+                location.reload();
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
